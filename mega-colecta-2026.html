@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mega Colecta 2026</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      select option {
+        background-color: #000;
+        color: #fff;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-gray-200 text-white min-h-screen flex flex-col"
+    style="
+      background-image: url(&quot;banner2.jpg&quot;);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    "
+  >
+    <div
+      id="lang-overlay"
+      class="fixed inset-0 bg-red-600 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500 z-50"
+    >
+      <img
+        src="mega26.png"
+        alt="Banner"
+        class="max-h-full max-w-full object-contain"
+      />
+    </div>
+
+    <header class="w-full bg-yellow-400">
+      <img
+        src="header.jpg"
+        alt="Header Evento"
+        class="w-full max-h-80 object-contain mx-auto border-b-4 border-yellow-500"
+      />
+    </header>
+
+    <!-- LANGUAGE SWITCH -->
+    <div class="w-full bg-yellow-400 border-b border-red-700">
+      <div class="max-w-6xl mx-auto flex justify-end px-10 py-2">
+        <button
+          id="lang-es"
+          type="button"
+          class="hidden flex items-center gap-2 text-sm px-3 py-1 border border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition"
+        >
+          <img src="flags/hn.svg" alt="Español" class="w-5 h-5" />
+          <span>Español</span>
+        </button>
+
+        <button
+          id="lang-en"
+          type="button"
+          class="hidden flex items-center gap-2 text-sm px-3 py-1 border border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition"
+        >
+          <img src="flags/us.svg" alt="English" class="w-5 h-5" />
+          <span>English</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex items-center justify-center p-6">
+      <div class="w-full max-w-6xl grid md:grid-cols-2">
+        <!-- LEFT → FORM -->
+        <div class="p-10 bg-black/80">
+          <h2 class="text-3xl font-bold mb-2 text-white" data-i18n="title"></h2>
+          <p class="text-gray-400 mb-8 ms-4" data-i18n="subtitle"></p>
+
+          <form class="space-y-6">
+            <!-- NOMBRES -->
+            <div class="relative">
+              <input
+                type="text"
+                id="nombres"
+                placeholder=" "
+                required
+                class="peer w-full bg-transparent border-b border-red-600/30 px-1 pt-6 pb-2 focus:border-red-600 outline-none transition"
+              />
+              <label
+                for="nombres"
+                data-i18n="names"
+                class="absolute left-1 top-2 text-sm text-gray-400 transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-sm peer-focus:text-red-600"
+              >
+              </label>
+            </div>
+
+            <!-- APELLIDOS -->
+            <div class="relative">
+              <input
+                type="text"
+                id="apellidos"
+                placeholder=" "
+                required
+                class="peer w-full bg-transparent border-b border-red-600/30 px-1 pt-6 pb-2 focus:border-red-600 outline-none transition"
+              />
+              <label
+                for="apellidos"
+                data-i18n="snames"
+                class="absolute left-1 top-2 text-sm text-gray-400 transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-sm peer-focus:text-red-600"
+              >
+              </label>
+            </div>
+
+            <!-- GENERO / TALLA -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="relative">
+                <select
+                  id="genero"
+                  required
+                  class="peer w-full bg-transparent border-b border-red-600/30 px-1 pt-6 pb-2 focus:border-red-600 outline-none transition text-white"
+                >
+                  <option value="" disabled selected></option>
+                  <option value="Femenino" data-i18n="female"></option>
+                  <option value="Masculino" data-i18n="male"></option>
+                </select>
+                <label
+                  for="genero"
+                  data-i18n="gender"
+                  class="absolute left-1 top-2 text-sm text-gray-400 transition peer-focus:text-red-600"
+                >
+                </label>
+              </div>
+
+              <div class="relative">
+                <select
+                  id="talla"
+                  required
+                  class="peer w-full bg-transparent border-b border-red-600/30 px-1 pt-6 pb-2 focus:border-red-600 outline-none transition text-white"
+                >
+                  <option value="" disabled selected></option>
+                  <option>XS</option>
+                  <option>S</option>
+                  <option>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+                <label
+                  for="talla"
+                  data-i18n="size"
+                  class="absolute left-1 top-2 text-sm text-gray-400 transition peer-focus:text-red-600"
+                >
+                </label>
+              </div>
+            </div>
+
+            <!-- ORGANIZACION -->
+            <div>
+              <label
+                class="block text-sm mb-3 text-gray-300"
+                data-i18n="questorg"
+              >
+              </label>
+
+              <div class="flex gap-6 mb-3">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="organizacion"
+                    value="no"
+                    checked
+                    class="accent-red-600 text-gray-300"
+                    onclick="toggleOrganizacion(false)"
+                  />
+                  <span class="text-gray-300" data-i18n="notorg"></span>
+                </label>
+
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="organizacion"
+                    value="si"
+                    class="accent-red-600"
+                    onclick="toggleOrganizacion(true)" required
+                  />
+                  <span class="text-gray-300" data-i18n="yesorg"></span>
+                </label>
+              </div>
+
+              <div
+                id="organizacionInput"
+                class="overflow-hidden transition-all duration-300 ease-out opacity-0 max-h-0"
+              >
+                <div class="relative mt-4">
+                  <input
+                    id="organizacionNombre"
+                    type="text"
+                    placeholder=" "
+                    disabled
+                    class="peer w-full bg-transparent border-b border-gray-600 px-1 pt-6 pb-2 focus:border-red-600 outline-none transition"
+                  />
+                  <label
+                    for="organizacionNombre"
+                    data-i18n="orgname"
+                    class="absolute left-1 top-2 text-sm text-gray-400 transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-sm peer-focus:text-red-600"
+                  >
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- TELEFONO -->
+            <div class="relative">
+              <input
+                type="tel"
+                id="telefono"
+                placeholder=" "
+                required
+                class="peer w-full bg-transparent border-b border-red-600/30 px-1 pt-6 pb-2 focus:border-red-600 outline-none transition"
+              />
+              <label
+                for="telefono"
+                data-i18n="phone"
+                class="absolute left-1 top-2 text-sm text-gray-400 transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-sm peer-focus:text-red-600"
+              >
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              data-i18n="register"
+              class="w-full py-3 bg-red-700 hover:bg-red-600 font-semibold transition"
+            ></button>
+          </form>
+        </div>
+
+        <div
+          class="bg-white/80 p-10 flex flex-col items-center justify-center border-l border-white"
+        >
+          <img
+            src="mega26.png"
+            alt="Mega 26"
+            class="w-1/2 mb-6 object-contain text-center"
+          />
+          <h2 class="text-3xl font-bold mb-4 text-black">
+            Mega Colecta Siguatepeque 2026
+          </h2>
+
+          <p class="mb-6 text-black leading-relaxed" data-i18n="sidep">
+            Jóvenes, hoy podemos hacer la diferencia, Únete como voluntario.
+            Cada ayuda cuenta, cada gesto suma y cada paso lleva esperanza a
+            quienes más lo necesitan. Sé parte del cambio. Dona tu tiempo y
+            comparte amor. Inscríbete y acompáñanos!
+          </p>
+
+          <div class="space-y-4 text-black">
+            <div class="flex items-center gap-3">
+              📅
+              <span data-i18n="dated"></span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              📍
+              <span>
+                <a
+                  href="https://maps.app.goo.gl/b1qRtr5vUpxA42nRA"
+                  target="_blank"
+                  class="underline text-red-600 hover:text-red-700"
+                  data-i18n="place"
+                >
+                </a>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              ⏰ <span data-i18n="time"></span>
+            </div>
+          </div>
+
+          <div class="mt-8 border border-red-600 p-4">
+            <p class="text-sm text-black" data-i18n="boxt">
+              Registrate ahora para apoyar en la colecta!
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-red-600 py-6">
+      <div class="max-w-6xl mx-auto flex justify-center gap-8 text-xl">
+        <a
+          href="https://www.facebook.com/salvamividahn"
+          target="_blank"
+          class="text-white hover:text-black transition"
+          aria-label="Facebook"
+        >
+          <i class="fab fa-facebook"></i>
+        </a>
+
+        <a
+          href="https://www.instagram.com/salvamivida/?hl=es"
+          target="_blank"
+          class="text-white hover:text-black transition"
+          aria-label="Instagram"
+        >
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a
+          href="https://salvamivida.org/"
+          target="_blank"
+          class="text-white hover:text-black transition"
+          aria-label="Website"
+        >
+          <i class="fas fa-globe"></i>
+        </a>
+      </div>
+
+      <p class="mt-4 text-center text-xs text-white">
+        © Fundacion hondureña del niño con cancer · Mega Colecta 2026
+      </p>
+    </footer>
+
+    <script>
+      function toggleOrganizacion(show) {
+        const container = document.getElementById("organizacionInput");
+        const input = document.getElementById("organizacionNombre");
+
+        if (show) {
+          container.classList.remove("opacity-0", "max-h-0");
+          container.classList.add("opacity-100", "max-h-60"); // <-- bigger height
+
+          input.disabled = false;
+          input.required = true;
+
+          setTimeout(() => {
+            input.focus();
+          }, 200);
+        } else {
+          container.classList.remove("opacity-100", "max-h-60");
+          container.classList.add("opacity-0", "max-h-0");
+
+          input.disabled = true;
+          input.required = false;
+          input.value = "";
+        }
+      }
+    </script>
+    <script>
+      // TRANSLATIONS
+      const translations = {
+        es: {
+          title: "Registrarme para ser voluntario",
+          subtitle: "Porfavor rellena el formulario de inscripcion",
+          names: "Nombres",
+          snames: "Apellidos",
+          gender: "Genero",
+          female: "Femenino",
+          male: "Masculino",
+          size: "Talla camisa",
+          questorg: "¿Asistirá con una organización o en grupo?",
+          orgname: "Nombre de org / grupo",
+          notorg: "No, iré independiente",
+          yesorg: "Si",
+          phone: "Telefono",
+          sidep:
+            "Jóvenes, hoy podemos hacer la diferencia, Únete como voluntario. Cada ayuda cuenta, cada gesto suma y cada paso lleva esperanza a quienes más lo necesitan. Sé parte del cambio. Dona tu tiempo y comparte amor. Inscríbete y acompáñanos!",
+          dated: "Fecha: Sabado 21 de Febrero",
+          place: "Lugar: Plaza la Amistad - Siguatepeque, Honduras",
+          time: "Hora: Inicia 6:00 AM y finaliza 4:00 PM",
+          boxt: "Registrate ahora para apoyar en la colecta!",
+          register: "Registrarme",
+        },
+        en: {
+          title: "Enrollment for volunteering",
+          subtitle: "Please complete the form to join",
+          names: "Name",
+          snames: "Last name",
+          gender: "Gender",
+          female: "Female",
+          male: "Male",
+          size: "Shirt size",
+          questorg: "Are you joining with an organization or group?",
+          orgname: "Org / group name",
+          notorg: "No, attending by myself",
+          yesorg: "Yes",
+          phone: "Phone",
+          sidep:
+            "Hi there young fellow, join as a volunteer. Every one comes in handy, every kind action carries love and hope for them who are in need. Be part of change. Donate your time and share your love. You're welcome to enroll and join us!",
+
+          dated: "Date: Saturday February 21st",
+          place: "Place: Plaza la Amistad - Siguatepeque, Honduras",
+          time: "Time: Starting at 6:00 ending 16:00",
+          boxt: "Enroll now to join this event!",
+          register: "Enroll",
+        },
+      };
+
+      const btnES = document.getElementById("lang-es");
+      const btnEN = document.getElementById("lang-en");
+
+      function updateLanguageUI(lang) {
+        document.documentElement.lang = lang;
+
+        // translate text
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          el.textContent = translations[lang][key];
+        });
+
+        // toggle buttons
+        if (lang === "es") {
+          btnES.classList.add("hidden");
+          btnEN.classList.remove("hidden");
+        } else {
+          btnEN.classList.add("hidden");
+          btnES.classList.remove("hidden");
+        }
+
+        localStorage.setItem("lang", lang);
+      }
+
+      // LANGUAGE OVERLAY
+      function showLanguageOverlay() {
+        const overlay = document.getElementById("lang-overlay");
+
+        overlay.classList.remove("opacity-100");
+        overlay.classList.add("opacity-0");
+        void overlay.offsetWidth; // force reflow
+
+        overlay.classList.remove("opacity-0");
+        overlay.classList.add("opacity-100");
+
+        setTimeout(() => {
+          overlay.classList.remove("opacity-100");
+          overlay.classList.add("opacity-0");
+        }, 500);
+      }
+
+      // SWITCH LANGUAGE WITH OVERLAY
+      function switchLanguage(lang) {
+        showLanguageOverlay();
+        updateLanguageUI(lang);
+      }
+
+      btnES.onclick = () => switchLanguage("es");
+      btnEN.onclick = () => switchLanguage("en");
+
+      // Initialize saved language
+      const savedLang = localStorage.getItem("lang") || "es";
+      updateLanguageUI(savedLang);
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const form = document.querySelector("form");
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const nombres = document.getElementById("nombres").value.trim();
+          const apellidos = document.getElementById("apellidos").value.trim();
+          const genero = document.getElementById("genero").value;
+          const talla = document.getElementById("talla").value;
+          const telefono = document.getElementById("telefono").value.trim();
+
+          const radio = document.querySelector(
+            'input[name="organizacion"]:checked',
+          );
+          const organizacion = radio ? radio.value === "si" : false;
+
+          const organizacionNombreInput =
+            document.getElementById("organizacionNombre")?.value.trim() || "";
+
+          const organizacionNombre = organizacion
+            ? organizacionNombreInput
+            : "No";
+
+          const data = {
+            nombres,
+            apellidos,
+            genero,
+            talla,
+            telefono,
+            organizacion,
+            organizacionNombre,
+          };
+
+          try {
+            const res = await fetch("/api/enrollmega.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+
+            const text = await res.text();
+
+            try {
+              const result = JSON.parse(text);
+              alert(result.message);
+              if (result.status === "success") form.reset();
+            } catch {
+              console.error("Backend returned non-JSON:", text);
+            }
+          } catch (err) {
+            console.error(err);
+            alert("Error al enviar datos.");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
